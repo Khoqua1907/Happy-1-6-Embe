@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy 1/6 Embe ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffd6e7,#ffc2dc,#ffb3d9);
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+    background:rgba(255,255,255,0.25);
+    backdrop-filter:blur(10px);
+    padding:40px;
+    border-radius:30px;
+    text-align:center;
+    width:80%;
+    max-width:700px;
+    box-shadow:0 8px 30px rgba(255,105,180,0.3);
+    z-index:10;
+}
+
+h1{
+    color:#ff2f7d;
+    margin-bottom:20px;
+    font-size:2.5rem;
+}
+
+.message{
+    color:#7a0043;
+    font-size:1.4rem;
+    line-height:1.8;
+    font-weight:600;
+}
+
+button{
+    margin-top:25px;
+    border:none;
+    background:#ff4d94;
+    color:white;
+    padding:12px 25px;
+    border-radius:50px;
+    font-size:1rem;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.08);
+}
+
+.heart{
+    position:absolute;
+    color:#ff4d94;
+    font-size:24px;
+    animation:fall linear infinite;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(-100px);
+        opacity:1;
+    }
+    to{
+        transform:translateY(110vh);
+        opacity:0;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="card">
+    <h1>💖 Happy 1/6 Embe 💖</h1>
+
+```
+<div class="message">
+    Chị chúc embe 1/6 hạnh phúc 💕<br><br>
+    Mãi nà embe cụa chị 🥰<br><br>
+    Ngày nào cũng nà ngày cụa embe 🌷<br><br>
+    Vẫn đáng iu như thía ❤️
+</div>
+
+<button onclick="playMusic()">
+    Bấm vào đây embe 🎀
+</button>
+```
+
+</div>
+
+<audio id="bgm" loop>
+    <source src="so1thegioi.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function playMusic(){
+    document.getElementById("bgm").play();
+}
+
+function createHeart(){
+    const heart=document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML="❤";
+
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=(3+Math.random()*5)+"s";
+    heart.style.fontSize=(15+Math.random()*25)+"px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },8000);
+}
+
+setInterval(createHeart,250);
+</script>
+
+</body>
+</html>
